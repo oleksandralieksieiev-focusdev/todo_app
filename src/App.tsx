@@ -20,21 +20,28 @@ export default function App() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(todos));
   }, [todos]);
 
-  const addTodo = (text:string) => {
+  const addTodo = (text: string) => {
     const newTodo = { id: Date.now(), text, completed: false };
     setTodos((t) => [newTodo, ...t]);
   };
 
-  const toggleTodo = (id:number) =>
+  const toggleTodo = (id: number) =>
     setTodos((t) => t.map(x => x.id === id ? { ...x, completed: !x.completed } : x));
 
-  const editTodo = (id:number, text:string) =>
+  const editTodo = (id: number, text: string) =>
     setTodos((t) => t.map(x => x.id === id ? { ...x, text } : x));
 
-  const deleteTodo = (id:number) => setTodos((t) => t.filter(x => x.id !== id));
+  const deleteTodo = (id: number) => setTodos((t) => t.filter(x => x.id !== id));
 
   return (
-    <main style={{ maxWidth: 700, margin: "2rem auto", padding: "0 1rem" }}>
+    <main style={{
+      width: "100vw",
+      margin: "2rem auto",
+      padding: "0 1rem",
+      display: "flex",
+      alignItems: "center",
+      flexDirection: "column"
+    }}>
       <h1>To‑Do</h1>
       <TodoForm onAdd={addTodo} />
       <TodoList
